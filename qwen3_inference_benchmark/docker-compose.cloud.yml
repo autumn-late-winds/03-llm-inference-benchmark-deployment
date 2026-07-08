@@ -1,0 +1,23 @@
+services:
+  backend:
+    build: ./backend
+    environment:
+      OPENAI_COMPATIBLE_BASE_URL: ${OPENAI_COMPATIBLE_BASE_URL:-http://localhost:8001/v1}
+      OPENAI_COMPATIBLE_API_KEY: ${OPENAI_COMPATIBLE_API_KEY:-EMPTY}
+      DEFAULT_MODEL: ${DEFAULT_MODEL:-Qwen/Qwen3-8B-Instruct}
+      LOCAL_DASHBOARD_MODE: "false"
+      ENABLE_GPU_MONITOR: "true"
+      RESULTS_DIR: /app/results
+      REPORTS_DIR: /app/reports
+    volumes:
+      - ./results:/app/results
+      - ./reports:/app/reports
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend

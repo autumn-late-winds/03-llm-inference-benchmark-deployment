@@ -1,0 +1,1 @@
+{"category":"long_context","prompt":"Synthetic document section 1: LLM serving benchmarks should separate prefill and decode. Synthetic document section 2: Quantization can reduce memory pressure but may affect quality. Synthetic document section 3: Network timing can hide server-side behavior. Summarize the deployment tradeoffs for a cloud GPU Qwen3 endpoint."}

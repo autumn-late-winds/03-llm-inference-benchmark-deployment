@@ -1,0 +1,30 @@
+services:
+  mock-openai:
+    build: ./serving/mock_openai
+    ports:
+      - "8001:8001"
+
+  backend:
+    build: ./backend
+    environment:
+      OPENAI_COMPATIBLE_BASE_URL: http://mock-openai:8001/v1
+      OPENAI_COMPATIBLE_API_KEY: EMPTY
+      DEFAULT_MODEL: Qwen/Qwen3-8B-Instruct
+      LOCAL_DASHBOARD_MODE: "true"
+      ENABLE_GPU_MONITOR: "false"
+      RESULTS_DIR: /app/results
+      REPORTS_DIR: /app/reports
+    volumes:
+      - ./results:/app/results
+      - ./reports:/app/reports
+    ports:
+      - "8000:8000"
+    depends_on:
+      - mock-openai
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend

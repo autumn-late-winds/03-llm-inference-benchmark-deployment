@@ -1,0 +1,22 @@
+run_name: qwen3_quantization_labels
+deployment_id: local-mock
+backend_type: mock
+model_name: Qwen/Qwen3-8B-Instruct
+base_url: http://localhost:8001/v1
+api_key: EMPTY
+precision: bf16
+quantization: none
+prompt_file: benchmark/workloads/prompts_short.jsonl
+max_concurrency_list: [1, 2]
+batch_size_list: [1]
+context_length_list: [512]
+max_output_tokens_list: [64]
+precision_list: [bf16, fp16, int8, int4]
+quantization_list: [none, int8, int4]
+num_warmup_requests: 1
+num_measured_requests: 4
+stream: true
+timeout_seconds: 60
+save_responses: false
+cost_per_gpu_hour_usd: 1.50
+notes: Records selected precision and quantization labels. Real support depends on backend.

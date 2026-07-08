@@ -1,0 +1,2 @@
+{"category":"medium_context","prompt":"You are benchmarking an OpenAI-compatible LLM endpoint. Compare p50, p95, p99 latency, TTFT, TPOT, output tokens per second, and request throughput. Give an operational interpretation."}
+{"category":"rag_style","prompt":"Evidence A: Continuous batching improves GPU utilization. Evidence B: Long prompts increase prefill time. Evidence C: KV cache pressure can reduce concurrency. Question: What should an inference engineer tune first?"}

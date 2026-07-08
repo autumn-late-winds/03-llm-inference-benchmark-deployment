@@ -1,0 +1,15 @@
+services:
+  tensorrt-llm-qwen3:
+    image: nvcr.io/nvidia/tensorrtllm/release:latest
+    runtime: nvidia
+    environment:
+      NVIDIA_VISIBLE_DEVICES: all
+      MODEL_NAME: ${MODEL_NAME:-Qwen/Qwen3-8B-Instruct}
+      ENGINE_DIR: ${ENGINE_DIR:-/data/tensorrt_llm/qwen3_engine}
+    volumes:
+      - /data:/data
+      - .:/workspace/qwen3_tensorrt
+    working_dir: /workspace/qwen3_tensorrt
+    command: ["bash", "serve_tensorrt_llm.sh"]
+    ports:
+      - "8001:8001"

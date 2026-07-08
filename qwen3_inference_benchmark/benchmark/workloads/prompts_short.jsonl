@@ -1,0 +1,3 @@
+{"category":"short_chat","prompt":"Explain TTFT and TPOT to a backend engineer in five concise bullets."}
+{"category":"short_chat","prompt":"Write a short incident note for elevated p95 latency in an LLM serving endpoint."}
+{"category":"coding_light","prompt":"Create a minimal FastAPI health endpoint and explain how deployment probes use it."}

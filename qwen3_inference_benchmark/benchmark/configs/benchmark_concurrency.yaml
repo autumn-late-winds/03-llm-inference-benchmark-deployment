@@ -1,0 +1,20 @@
+run_name: qwen3_concurrency_sweep
+deployment_id: local-mock
+backend_type: mock
+model_name: Qwen/Qwen3-8B-Instruct
+base_url: http://localhost:8001/v1
+api_key: EMPTY
+precision: bf16
+quantization: none
+prompt_file: benchmark/workloads/prompts_medium.jsonl
+max_concurrency_list: [1, 2, 4, 8]
+batch_size_list: [1]
+context_length_list: [1024]
+max_output_tokens_list: [64, 128]
+num_warmup_requests: 2
+num_measured_requests: 16
+stream: true
+timeout_seconds: 120
+save_responses: false
+cost_per_gpu_hour_usd: 1.50
+notes: Concurrency sweep.
