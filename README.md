@@ -4,6 +4,14 @@ Practical MVP for benchmarking Qwen3 serving backends without downloading Qwen3 
 
 Default model: `Qwen/Qwen3-8B-Instruct`. Optional model: `Qwen/Qwen3-14B-Instruct`.
 
+## Web Preview
+
+![Qwen3 inference benchmark dashboard](docs/images/dashboard.png)
+
+## Visual Demo Flow
+
+![Register an endpoint, run a workload matrix, and compare results](docs/images/workflow.svg)
+
 ## What Is Included
 
 - Local dashboard mode: frontend + backend + mock OpenAI-compatible server.
