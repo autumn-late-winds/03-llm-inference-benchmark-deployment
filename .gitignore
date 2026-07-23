@@ -2,9 +2,14 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 pytest-cache-files-*/
+.venv/
 
 frontend/node_modules/
 frontend/dist/
+
+# Generated benchmark artifacts
+reports/
+results/
 
 .env
 *.log
